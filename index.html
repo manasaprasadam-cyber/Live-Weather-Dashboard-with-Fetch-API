@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A live weather dashboard with current conditions and a five-day forecast.">
+  <title>SkyCast — Live Weather Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="SkyCast home">
+        <span class="brand-mark">✦</span><span>skycast</span>
+      </a>
+      <div class="topbar-note"><span class="live-dot"></span> LIVE WEATHER</div>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">YOUR WEATHER, IN A CLEARER VIEW</p>
+      <h1>Weather that moves<br><span>with you.</span></h1>
+      <p class="intro-copy">A little clarity for whatever the sky has planned.</p>
+    </section>
+
+    <section class="search-panel" aria-label="Search weather by city">
+      <form id="weather-form" autocomplete="off">
+        <label class="sr-only" for="city-input">Enter a city name</label>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="city-input" name="city" type="search" placeholder="Search any city..." maxlength="80" required>
+        <button id="search-button" type="submit">Search <span aria-hidden="true">→</span></button>
+      </form>
+      <p id="status" class="status" role="status" aria-live="polite">Try a city like Hyderabad, London or Tokyo.</p>
+    </section>
+
+    <section id="weather-content" class="weather-content" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CURRENT CONDITIONS</p>
+          <h2>Right now</h2>
+        </div>
+        <span id="updated-label" class="updated-label"></span>
+      </div>
+
+      <article class="current-card">
+        <div class="current-main">
+          <p id="current-location" class="location">—</p>
+          <p id="current-date" class="current-date">—</p>
+          <div class="temperature-line">
+            <span id="current-temp" class="temperature">—°</span>
+            <span id="current-icon" class="weather-icon" aria-hidden="true">☀</span>
+          </div>
+          <p id="current-description" class="condition">—</p>
+        </div>
+        <div class="current-details">
+          <div class="detail-item"><span class="detail-icon">↗</span><div><span class="detail-label">Feels like</span><strong id="feels-like">—</strong></div></div>
+          <div class="detail-item"><span class="detail-icon">⌁</span><div><span class="detail-label">Wind speed</span><strong id="wind-speed">—</strong></div></div>
+          <div class="detail-item"><span class="detail-icon">◌</span><div><span class="detail-label">Humidity</span><strong id="humidity">—</strong></div></div>
+          <div class="detail-item"><span class="detail-icon">☼</span><div><span class="detail-label">UV / daylight</span><strong id="daylight">—</strong></div></div>
+        </div>
+      </article>
+
+      <section class="forecast-section">
+        <div class="section-heading forecast-heading">
+          <div><p class="eyebrow">PLAN AHEAD</p><h2>5-day forecast</h2></div>
+          <span class="forecast-unit">TEMPERATURE · °C</span>
+        </div>
+        <div id="forecast-grid" class="forecast-grid"></div>
+      </section>
+    </section>
+
+    <section id="welcome-state" class="welcome-state">
+      <div class="welcome-symbol">☼</div>
+      <h2>Find your kind of day.</h2>
+      <p>Search for a city to see its current weather and the next five days.</p>
+      <div class="suggestions">
+        <button class="city-chip" type="button" data-city="Hyderabad">Hyderabad</button>
+        <button class="city-chip" type="button" data-city="Mumbai">Mumbai</button>
+        <button class="city-chip" type="button" data-city="London">London</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Made for curious skies.</span>
+      <span>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></span>
+    </footer>
+  </main>
+</body>
+</html>
